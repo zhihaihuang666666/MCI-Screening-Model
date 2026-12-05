@@ -7,3 +7,4 @@ scipy==1.17.0
 joblib==1.5.3
 shap==0.54.1
 streamlit==1.68.0
+matplotlib==3.10.8
