@@ -1,11 +1,9 @@
-streamlit
-pandas
-numpy
-scikit-learn
-xgboost
-lightgbm
-catboost
-imbalanced-learn
-joblib
-shap
-missforest
+# Tested with Python 3.12; scikit-learn must match the supplied model files.
+scikit-learn==1.6.1
+imbalanced-learn==0.13.0
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+joblib==1.5.3
+shap==0.54.1
+streamlit==1.68.0
