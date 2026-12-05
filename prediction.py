@@ -11,16 +11,16 @@ from sklearn.ensemble import RandomForestClassifier
 
 ## ===================== 加载模型 =====================##
 # 糖尿病标准化器、模型
-model_diabetes = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/rf_model_diabetes.pkl")
-model_diabetes_standardizer = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/standardizer_diabetes.pkl")
+#model_diabetes = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/rf_model_diabetes.pkl")
+#model_diabetes_standardizer = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/standardizer_diabetes.pkl")
 # 糖尿病前期标准化器、模型
-model_prediabetes = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/rf_model_prediabetes.pkl")
-model_prediabetes_standardizer = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/standardizer_prediabetes.pkl")
+#model_prediabetes = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/rf_model_prediabetes.pkl")
+#model_prediabetes_standardizer = joblib.load("C:/Users/HZH/Desktop/MCI再修改/模型部署/standardizer_prediabetes.pkl")
 
-#model_diabetes = joblib.load("rf_model_diabetes.pkl")
-#model_diabetes_standardizer = joblib.load("standardizer_diabetes.pkl")
-#model_prediabetes = joblib.load("rf_model_prediabetes.pkl")
-#model_prediabetes_standardizer = joblib.load("standardizer_prediabetes.pkl")
+model_diabetes = joblib.load("rf_model_diabetes.pkl")
+model_diabetes_standardizer = joblib.load("standardizer_diabetes.pkl")
+model_prediabetes = joblib.load("rf_model_prediabetes.pkl")
+model_prediabetes_standardizer = joblib.load("standardizer_prediabetes.pkl")
 #streamlit run "C:/Users/HZH/Desktop/MCI再修改/模型部署/prediction.py"
 
 
