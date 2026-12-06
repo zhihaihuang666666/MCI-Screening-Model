@@ -1,5 +1,6 @@
 # 导入包
 # 云端部署：选择Python 3.12，并将随附requirements.txt提交至应用目录。
+# 新模型：糖尿病前期及糖尿病各8个特征；按各自模型保存的顺序输入。
 # 输入完整的原始数值：对应标准化器只转换一次，再由5个RF分别预测并平均概率。
 import logging
 import sys
@@ -88,7 +89,7 @@ MODEL_CONFIG = {
         "bundle": model_prediabetes,
         "standardizer": model_prediabetes_standardizer,
         "features": [
-            "Education", "IADL", "Depression", "Loneliness",
+            "Education", "Residence", "IADL", "Depression", "Loneliness",
             "Handgrip_strength", "Weight", "mDMT"
         ],
     },
@@ -96,7 +97,8 @@ MODEL_CONFIG = {
         "bundle": model_diabetes,
         "standardizer": model_diabetes_standardizer,
         "features": [
-            "Education", "IADL", "Depression", "Weight", "Height", "Gender", "mDMT"
+            "Gender", "Education", "IADL", "Depression",
+            "Height", "Weight", "mDMT", "Handgrip_strength"
         ],
     },
 }
@@ -107,10 +109,12 @@ EDUCATION_LABELS = {
     3: "Middle school and above",
 }
 GENDER_LABELS = {0: "Female", 1: "Male"}
+RESIDENCE_LABELS = {0: "Rural", 1: "Urban"}
 YES_NO_LABELS = {0: "No", 1: "Yes"}
 CATEGORY_LABELS = {
     "Education": EDUCATION_LABELS,
     "Gender": GENDER_LABELS,
+    "Residence": RESIDENCE_LABELS,
     "IADL": YES_NO_LABELS,
     "Depression": YES_NO_LABELS,
     "Loneliness": YES_NO_LABELS,
@@ -119,6 +123,7 @@ CATEGORICAL_FEATURES = set(CATEGORY_LABELS)
 FEATURE_NAMES = {
     "Education": "Education",
     "Gender": "Gender",
+    "Residence": "Residence",
     "mDMT": "Annual mean daily mean temperature (°C)",
     "IADL": "IADL impairment",
     "Depression": "Depression",
@@ -136,6 +141,7 @@ NUMERICAL_INPUTS = {
     "Weight": {"min_value": 10.0, "max_value": 250.0, "value": 60.0, "step": 0.1, "format": "%.1f"},
 }
 FEATURE_HELP = {
+    "Residence": "Usual place of residence: rural or urban.",
     "mDMT": (
         "Annual mean daily mean temperature for the participant's residential area "
         "and assessment year (°C), using the data source and matching method used in the study."
